@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J41Z0NHW20"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-J41Z0NHW20', { 'app_name': 'hajimari-to-ima' });
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#e67e22">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はじまりと、いま</title>
+  <meta name="description" content="何かを始めたばかりの自分を記録しておき、あとで「いまの自分」と並べてくらべるアプリ。できること・できないこと・悩み・数値・写真を残して、1か月・3か月・半年の節目にくらべると、自分の変化がはっきり見えます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <meta property="og:title" content="はじまりと、いま">
+  <meta property="og:description" content="始めたばかりの自分と、いまの自分をくらべよう。できるようになったこと、解決した悩み、伸びた数字が見えるアプリ。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hajimari-to-ima.vercel.app/ogp.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hajimari-to-ima.vercel.app/ogp.png">
+  <!-- ime-enter-guard v2: 日本語入力の変換確定のEnterで、フォーム送信やアプリのEnter処理が動かないようにする。キー自体は止めない（Safariは変換中のkeydownをpreventDefaultすると変換を確定できなくなるため）。代わりにアプリ側のEnter処理への伝播を止め、その直後のsubmitを取り消す -->
+  <script>(function(){var c=false,t=0,k=0;addEventListener('compositionstart',function(){c=true},true);addEventListener('compositionend',function(){c=false;t=Date.now()},true);addEventListener('keydown',function(e){if(e.key!=='Enter')return;if(!(c||e.isComposing||e.keyCode===229||Date.now()-t<100))return;k=Date.now();e.stopImmediatePropagation()},true);addEventListener('submit',function(e){if(c||Date.now()-k<500){e.preventDefault();e.stopImmediatePropagation()}},true)})();</script>
+</head>
+<body>
+
+  <!-- ログイン画面 -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <span class="login-card__logo"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 50 H56"/><path d="M17 50 V38"/><path d="M17 42 C11 42 8 38 8 33 C14 33 17 37 17 42"/><path d="M44 50 V20"/><path d="M44 34 C36 34 32 29 32 23 C39 23 44 27 44 34"/><path d="M44 28 C52 28 56 23 56 17 C49 17 44 21 44 28"/><path d="M23 34 H30"/><path d="M27 31 L30 34 L27 37"/></svg></span>
+      <h1 class="login-card__title">はじまりと、いま</h1>
+      <p class="login-card__tagline">始めたばかりの自分を残しておこう。<br>いつか、いまの自分とくらべるために。</p>
+      <button id="btn-google-login" class="google-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Googleでログイン
+      </button>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="app-header">
+      <span class="app-header__brand"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-7px"><path d="M8 50 H56"/><path d="M17 50 V38"/><path d="M17 42 C11 42 8 38 8 33 C14 33 17 37 17 42"/><path d="M44 50 V20"/><path d="M44 34 C36 34 32 29 32 23 C39 23 44 27 44 34"/><path d="M44 28 C52 28 56 23 56 17 C49 17 44 21 44 28"/><path d="M23 34 H30"/><path d="M27 31 L30 34 L27 37"/></svg> はじまりと、いま</span>
+      <nav class="app-header__nav">
+        <a href="about.html" class="app-header__about-link">アプリについて</a>
+        <div id="user-info" class="app-header__user hidden">
+          <img id="user-avatar" class="app-header__avatar" src="" alt="" />
+          <span id="user-name" class="app-header__name"></span>
+          <button id="btn-logout" class="btn btn--ghost btn--sm">ログアウト</button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="tabs-bar" id="tabs-bar">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tabs__btn is-active" role="tab" data-tab="themes" aria-selected="true">テーマ</button>
+        <button type="button" class="tabs__btn" role="tab" data-tab="grown" aria-selected="false">できるようになった</button>
+      </div>
+    </div>
+
+    <main class="app-main">
+
+      <!-- テーマ一覧 -->
+      <section class="panel" data-panel="themes">
+        <div class="section__head section__head--row">
+          <div>
+            <h2 class="section__title section__title--lg">わたしのテーマ</h2>
+            <p class="section__desc">始めたことごとに、はじまりの自分を残しておきます</p>
+          </div>
+          <button type="button" id="btn-add-theme" class="btn btn--primary btn--sm">テーマを追加</button>
+        </div>
+        <div id="due-list" class="due-list"></div>
+        <div id="theme-list" class="theme-list"></div>
+      </section>
+
+      <!-- テーマの詳細 -->
+      <section class="panel hidden" data-panel="detail">
+        <button type="button" id="btn-back" class="back-btn">← テーマ一覧</button>
+        <div class="detail-head">
+          <div class="detail-head__main">
+            <h2 class="detail-head__title" id="detail-title"></h2>
+            <p class="detail-head__meta" id="detail-meta"></p>
+          </div>
+          <button type="button" id="btn-edit-theme" class="btn btn--ghost btn--sm">編集</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-card__value" id="detail-elapsed">0日</div><div class="stat-card__label">始めてから</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="detail-grown">0</div><div class="stat-card__label">できるようになった</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="detail-settled">0</div><div class="stat-card__label">なくなった悩み</div></div>
+        </div>
+        <div id="detail-due"></div>
+
+        <div class="section">
+          <div class="section__head">
+            <h3 class="section__title">はじまりと、いまをくらべる</h3>
+          </div>
+          <div id="compare" class="compare"></div>
+        </div>
+
+        <div class="section">
+          <div class="section__head">
+            <h3 class="section__title">まだできないこと</h3>
+            <p class="section__desc">できるようになったら「できた！」を押しましょう</p>
+          </div>
+          <div id="cannot-list" class="todo-list"></div>
+        </div>
+
+        <div class="section">
+          <div class="section__head section__head--row">
+            <h3 class="section__title">これまでの記録 <span class="section__count" id="record-count"></span></h3>
+            <button type="button" id="btn-add-record" class="btn btn--primary btn--sm">いまを記録</button>
+          </div>
+          <div id="record-list" class="record-list"></div>
+        </div>
+      </section>
+
+      <!-- できるようになった -->
+      <section class="panel hidden" data-panel="grown">
+        <div class="section__head">
+          <h2 class="section__title section__title--lg">できるようになったこと</h2>
+          <p class="section__desc">はじまりの頃に「できない」と書いたことが、できるようになった記録です</p>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-card__value" id="grown-total">0</div><div class="stat-card__label">できるようになった</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="grown-settled">0</div><div class="stat-card__label">なくなった悩み</div></div>
+          <div class="stat-card"><div class="stat-card__value" id="grown-themes">0</div><div class="stat-card__label">テーマ</div></div>
+        </div>
+        <div id="grown-list" class="grown-list"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Yuji Nakamura. All rights reserved.</p>
+      <p><a href="https://apps.yuji-nakamura.com/" target="_blank" rel="noopener">他のアプリを見る →</a></p>
+    </footer>
+
+    <a href="about.html" class="about-btn"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="22" r="1.5" fill="currentColor" stroke="none"/><line x1="32" y1="30" x2="32" y2="44"/></svg> アプリについて</a>
+    <button type="button" id="btn-fab" class="fab hidden" aria-label="追加する"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M32 12 V52"/><path d="M12 32 H52"/></svg></button>
+    <button id="feedback-btn" class="feedback-btn" aria-label="ご意見・ご要望"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-6px"><rect x="8" y="14" width="48" height="30" rx="8"/><path d="M22 44 L14 54 V44"/></svg> ご意見</button>
+  </div>
+
+  <!-- テーマの追加・編集 -->
+  <div id="theme-modal-overlay" class="dialog-overlay">
+    <form id="theme-form" class="modal" novalidate>
+      <div class="modal__head">
+        <div class="modal__title" id="theme-modal-title">テーマを追加</div>
+        <button type="button" id="btn-theme-close" class="modal__close" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-theme-title">始めたこと</label>
+        <input type="text" id="input-theme-title" maxlength="40" placeholder="例：ギター" required />
+        <div id="theme-examples" class="filter-chips filter-chips--examples"></div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-theme-start">始めた日<span class="field__hint">前に始めたことでもOK</span></label>
+        <input type="date" id="input-theme-start" required />
+      </div>
+      <div class="field">
+        <span class="field__label">数字でくらべたいこと<span class="field__hint">任意・3つまで</span></span>
+        <p class="field__desc">例：弾ける曲の数（曲）・5kmのタイム（分）・体重（kg）</p>
+        <div id="metric-rows" class="metric-rows"></div>
+        <button type="button" id="btn-add-metric" class="btn btn--ghost btn--sm">＋ 項目を追加</button>
+      </div>
+      <div class="modal__actions">
+        <button type="button" id="btn-theme-delete" class="btn btn--ghost is-danger hidden modal__actions-left">削除</button>
+        <button type="button" id="btn-theme-cancel" class="btn btn--ghost">キャンセル</button>
+        <button type="submit" id="btn-theme-submit" class="btn btn--primary">次へ</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 記録（はじまり／いま） -->
+  <div id="record-modal-overlay" class="dialog-overlay">
+    <form id="record-form" class="modal" novalidate>
+      <div class="modal__head">
+        <div class="modal__title" id="record-modal-title">はじまりの記録</div>
+        <button type="button" id="btn-record-close" class="modal__close" aria-label="閉じる">&times;</button>
+      </div>
+      <p class="modal__lead" id="record-lead"></p>
+      <div class="field">
+        <label class="field__label" for="input-record-date">記録する日</label>
+        <input type="date" id="input-record-date" required />
+      </div>
+      <div class="field" id="field-metrics">
+        <span class="field__label">数字</span>
+        <div id="metric-inputs" class="metric-inputs"></div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-record-cans">できること<span class="field__hint">1行に1つ</span></label>
+        <textarea id="input-record-cans" maxlength="1500" placeholder="例：Cコードが押さえられる"></textarea>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-record-cannots">できないこと<span class="field__hint">1行に1つ</span></label>
+        <textarea id="input-record-cannots" maxlength="1500" placeholder="例：Fコードがきれいに鳴らない"></textarea>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-record-worries">悩み・不安<span class="field__hint">1行に1つ</span></label>
+        <textarea id="input-record-worries" maxlength="1500" placeholder="例：指が痛くて続けられるか心配"></textarea>
+      </div>
+      <div class="field">
+        <span class="field__label">写真<span class="field__hint">任意・作品やフォームなど</span></span>
+        <div class="photo-field">
+          <div id="photo-preview" class="photo-field__preview hidden"><img id="photo-preview-img" alt="記録の写真" /></div>
+          <div class="photo-field__actions">
+            <label class="btn btn--ghost btn--sm photo-field__pick" for="input-record-photo">写真を選ぶ</label>
+            <input type="file" id="input-record-photo" accept="image/*" class="visually-hidden" />
+            <button type="button" id="btn-photo-remove" class="btn btn--ghost btn--sm is-danger hidden">写真を外す</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="input-record-note">ひとこと<span class="field__hint">任意</span></label>
+        <textarea id="input-record-note" maxlength="500" placeholder="例：思ったより難しい。でも1曲弾けるようになりたい"></textarea>
+      </div>
+      <div class="modal__actions">
+        <button type="button" id="btn-record-delete" class="btn btn--ghost is-danger hidden modal__actions-left">削除</button>
+        <button type="button" id="btn-record-cancel" class="btn btn--ghost">キャンセル</button>
+        <button type="submit" id="btn-record-submit" class="btn btn--primary">記録する</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 確認ダイアログ（カスタムUI） -->
+  <div id="confirm-dialog-overlay" class="dialog-overlay">
+    <div class="dialog">
+      <div class="dialog__title" id="confirm-dialog-title">削除しますか？</div>
+      <div class="dialog__text" id="confirm-dialog-text">削除すると元に戻せません。</div>
+      <div class="dialog__actions">
+        <button id="btn-confirm-cancel" class="btn btn--ghost">キャンセル</button>
+        <button id="btn-confirm-ok" class="btn btn--danger">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 要望送信モーダル -->
+  <div id="feedback-modal-overlay" class="dialog-overlay">
+    <div class="modal">
+      <div class="modal__head">
+        <div class="modal__title">ご意見・ご要望</div>
+        <button id="btn-feedback-close" class="modal__close" aria-label="閉じる">&times;</button>
+      </div>
+      <textarea id="input-feedback-message" rows="5" maxlength="2000" placeholder="ご意見・ご要望・バグ報告など、なんでもどうぞ"></textarea>
+      <div class="modal__actions">
+        <button id="btn-feedback-send" class="btn btn--primary">送信する</button>
+      </div>
+      <p class="modal__note">送信内容は開発者に届きます。個人情報は入力しないでください。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

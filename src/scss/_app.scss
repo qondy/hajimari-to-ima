@@ -1,0 +1,948 @@
+// 本文の下余白は画面下部の固定ボタンの高さ分確保する
+.app-main {
+  padding-bottom: 160px;
+}
+
+// タップしやすさ：ボタンは高さ36px以上
+.btn {
+  min-height: 36px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.empty-state p {
+  white-space: pre-line;
+  margin-bottom: $spacing-md;
+}
+
+// ===== Tabs =====
+.tabs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba($color-bg, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid $color-border;
+}
+
+.tabs {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: $spacing-sm $spacing-md;
+  display: flex;
+  gap: $spacing-xs;
+
+  &__btn {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 9px 12px;
+    border-radius: 999px;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: $color-text-muted;
+    white-space: nowrap;
+
+    &:hover {
+      color: $color-primary-ink;
+    }
+
+    &.is-active {
+      background: $color-primary;
+      color: #fff;
+    }
+  }
+}
+
+.section {
+  &__title--lg {
+    font-size: $font-size-xl;
+  }
+
+  &__count {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    font-weight: 600;
+  }
+}
+
+.section__head--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+.field__desc {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  margin: -4px 0 $spacing-sm;
+}
+
+// ===== Stat =====
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+}
+
+.stat-card {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-sm;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba($color-primary, 0.08);
+  min-width: 0;
+
+  &__value {
+    font-size: $font-size-xl;
+    font-weight: 800;
+    color: $color-primary-ink;
+    white-space: nowrap;
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ===== Pills =====
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: $color-surface-2;
+  color: $color-text-muted;
+  font-size: $font-size-xs;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &--good {
+    background: $color-good-soft;
+    color: $color-good;
+  }
+
+  &--warn {
+    background: $color-warn-soft;
+    color: $color-warn;
+  }
+
+  &--start {
+    background: $color-primary;
+    color: #fff;
+  }
+}
+
+// ===== 比べどき =====
+.due-list:not(:empty) {
+  margin-bottom: $spacing-lg;
+}
+
+.due {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  background: $color-primary-soft;
+  border: 1px solid rgba($color-primary, 0.35);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+
+  &__text {
+    flex: 1;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: $color-primary-ink;
+    line-height: 1.6;
+  }
+
+  .btn {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: $bp-mobile) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+// ===== テーマ一覧 =====
+.theme-list {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  box-shadow: 0 2px 12px rgba($color-primary, 0.08);
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.5);
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+// ===== 詳細 =====
+.back-btn {
+  min-height: 36px;
+  font-size: $font-size-sm;
+  font-weight: 700;
+  color: $color-text-muted;
+  margin-bottom: $spacing-sm;
+
+  &:hover {
+    color: $color-primary-ink;
+  }
+}
+
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  &__main {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+
+    @media (max-width: $bp-mobile) {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__meta {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+// ===== くらべる =====
+.compare {
+  &__single {
+    margin-bottom: $spacing-md;
+  }
+
+  &__card {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  &__pickers {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__select {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    font-size: $font-size-sm;
+    color: $color-text;
+  }
+
+  &__vs {
+    color: $color-primary;
+    font-weight: 800;
+  }
+
+  &__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+  }
+
+  &__col {
+    min-width: 0;
+    background: $color-surface-2;
+    border-radius: $radius-md;
+    padding: $spacing-sm $spacing-md;
+
+    &--now {
+      background: $color-primary-soft;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__head-label {
+    font-size: $font-size-base;
+    font-weight: 800;
+    color: $color-primary-ink;
+  }
+
+  &__head-date {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__summary {
+    margin: $spacing-md 0;
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    background: $color-good-soft;
+    color: $color-good;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  &__block {
+    margin-top: $spacing-lg;
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 800;
+    margin: 0 0 $spacing-sm;
+  }
+
+  &__note {
+    font-size: $font-size-sm;
+    line-height: 1.7;
+  }
+}
+
+.photo {
+  border-radius: $radius-md;
+  overflow: hidden;
+  background: $color-surface-2;
+
+  img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+  }
+}
+
+.compare__single .photo {
+  margin: $spacing-md 0;
+  max-width: 360px;
+}
+
+.mini-list {
+  display: grid;
+  gap: 4px;
+
+  &__item {
+    font-size: $font-size-sm;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    padding-left: 14px;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $color-primary;
+    }
+
+    &.is-new {
+      font-weight: 700;
+    }
+  }
+
+  &__empty {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+.new-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: $color-primary;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+.metric-table {
+  display: grid;
+  gap: $spacing-sm;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 6px 10px;
+    padding: $spacing-sm $spacing-md;
+    background: $color-surface-2;
+    border-radius: $radius-md;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: auto auto auto;
+
+      .metric-table__label {
+        grid-column: 1 / -1;
+      }
+
+      .metric-table__diff {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__val {
+    font-size: $font-size-base;
+    color: $color-text-muted;
+    white-space: nowrap;
+
+    &--now {
+      color: $color-text;
+      font-weight: 800;
+    }
+  }
+
+  &__arrow {
+    color: $color-primary;
+    font-weight: 800;
+  }
+
+  &__diff {
+    font-size: $font-size-xs;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: $color-surface;
+    color: $color-text-muted;
+    white-space: nowrap;
+
+    &.is-good {
+      background: $color-good-soft;
+      color: $color-good;
+    }
+
+    &.is-down {
+      background: $color-down-soft;
+      color: $color-down;
+    }
+  }
+}
+
+.status-list {
+  display: grid;
+  gap: 6px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+    background: $color-surface-2;
+    border-radius: $radius-md;
+
+    &.is-done {
+      background: $color-good-soft;
+    }
+
+    &--worry {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+
+.status-pill {
+  flex-shrink: 0;
+  font-size: $font-size-xs;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: $color-surface;
+  color: $color-text-muted;
+
+  &.is-good {
+    color: $color-good;
+  }
+}
+
+.worry-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+
+  &__btn {
+    min-height: 36px;
+    padding: 6px 4px;
+    border-radius: $radius-md;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    font-size: $font-size-xs;
+    font-weight: 700;
+    color: $color-text-muted;
+    line-height: 1.3;
+
+    &.is-active {
+      background: $color-good;
+      border-color: $color-good;
+      color: #fff;
+    }
+
+    &:first-child.is-active {
+      background: $color-down;
+      border-color: $color-down;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+}
+
+// ===== まだできないこと =====
+.todo-list {
+  display: grid;
+  gap: 6px;
+}
+
+.todo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  background: $color-surface;
+  border-radius: $radius-md;
+  box-shadow: 0 1px 6px rgba($color-primary, 0.06);
+  margin-bottom: 6px;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    font-size: $font-size-sm;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  &__date {
+    font-size: $font-size-xs;
+    color: $color-good;
+    font-weight: 700;
+  }
+
+  &.is-done {
+    background: $color-good-soft;
+    box-shadow: none;
+  }
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+.fold {
+  margin-top: $spacing-sm;
+
+  &__summary {
+    cursor: pointer;
+    min-height: 36px;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: $color-text-muted;
+    padding: $spacing-sm 0;
+  }
+
+  &__count {
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: $color-surface-2;
+    font-size: $font-size-xs;
+  }
+}
+
+// ===== 記録の一覧 =====
+.record-list {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.record-card {
+  display: flex;
+  gap: $spacing-md;
+  width: 100%;
+  text-align: left;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: 0 2px 12px rgba($color-primary, 0.06);
+  border: 1px solid transparent;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.5);
+  }
+
+  &__thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-md;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  &__date {
+    font-weight: 800;
+    font-size: $font-size-sm;
+  }
+
+  &__day,
+  &__counts {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__note {
+    font-size: $font-size-sm;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ===== できるようになった =====
+.grown-list {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.grown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: $color-surface;
+  border-left: 4px solid $color-good;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  box-shadow: 0 1px 6px rgba($color-primary, 0.06);
+
+  &__text {
+    font-size: $font-size-base;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+}
+
+// ===== Modals =====
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  &--examples {
+    margin-top: $spacing-sm;
+  }
+}
+
+.chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  color: $color-text;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.modal {
+  &__lead {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    line-height: 1.7;
+    margin-bottom: $spacing-md;
+  }
+
+  .field {
+    margin-bottom: $spacing-md;
+  }
+
+  input[type='date'],
+  input[type='number'],
+  select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px $spacing-md;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    background: $color-surface;
+    font-size: $font-size-base;
+    color: $color-text;
+  }
+
+  &__actions-left {
+    margin-right: auto;
+  }
+
+  &__actions .btn {
+    white-space: nowrap;
+  }
+}
+
+.metric-rows {
+  display: grid;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 72px 36px;
+  gap: 6px;
+  align-items: center;
+  padding: $spacing-sm;
+  background: $color-surface-2;
+  border-radius: $radius-md;
+
+  input[type='text'] {
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+
+  &__better {
+    grid-column: 1 / 3;
+  }
+
+  &__remove {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    color: $color-text-muted;
+
+    &:hover {
+      background: $color-surface-3;
+    }
+  }
+}
+
+.metric-inputs {
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.metric-input {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: $spacing-sm;
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__unit {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+}
+
+.photo-field {
+  &__preview {
+    margin-bottom: $spacing-sm;
+    border-radius: $radius-md;
+    overflow: hidden;
+    max-width: 280px;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  &__pick {
+    cursor: pointer;
+  }
+}
+
+// ===== 画面下部の固定ボタン =====
+.about-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20, 20, 26, 0.72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+}
+
+// 追加ボタンは「ご意見」の真上に積む
+.fab {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  z-index: 1000;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: $color-primary;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba($color-primary, 0.45);
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+
+// トーストは固定ボタンより上に出す
+.toast {
+  bottom: 156px;
+}
+
+// タップ対象を36px以上に
+.app-header__about-link,
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.modal__close {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

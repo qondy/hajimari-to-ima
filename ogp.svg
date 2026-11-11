@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e67e22"/>
+  <g transform="translate(600 240) scale(3.6) translate(-32 -32)" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 H56"/><path d="M17 50 V38"/><path d="M17 42 C11 42 8 38 8 33 C14 33 17 37 17 42"/><path d="M44 50 V20"/><path d="M44 34 C36 34 32 29 32 23 C39 23 44 27 44 34"/><path d="M44 28 C52 28 56 23 56 17 C49 17 44 21 44 28"/><path d="M23 34 H30"/><path d="M27 31 L30 34 L27 37"/></g>
+  <text x="600" y="480" font-size="76" font-weight="600" text-anchor="middle" fill="#ffffff" font-family="-apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif" letter-spacing="-2">はじまりと、いま</text>
+</svg>

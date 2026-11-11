@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじまりと、いま — 機能紹介</title>
+<meta name="description" content="何かを始めたばかりの自分を記録しておき、あとで「いまの自分」と並べてくらべるアプリ。できること・できないこと・悩み・数値・写真を残して、節目ごとに自分の変化を確かめられます。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e67e22">
+<meta property="og:title" content="はじまりと、いま — 機能紹介">
+<meta property="og:image" content="https://hajimari-to-ima.vercel.app/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c1: #e67e22;
+    --c2: #d35400;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    background: #1a1a1a;
+    color: #ececec;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  .topbar {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    color: #9a9a9a;
+    transition: color .15s ease;
+  }
+  .back-link:hover { color: #fff; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--c1);
+    margin: 24px 20px 0;
+    border-radius: 24px;
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0.07;
+    filter: blur(10px);
+  }
+  .hero::before { width: 240px; height: 240px; top: -80px; left: -60px; }
+  .hero::after { width: 300px; height: 300px; bottom: -120px; right: -80px; }
+  .badge {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c1);
+    box-shadow: 0 0 0 14px rgba(255,255,255,0.14);
+  }
+  .category-pill {
+    position: relative;
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    position: relative;
+    margin: 0 0 12px;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    color: #fff;
+  }
+  .hero p.tagline {
+    position: relative;
+    margin: 0 auto 32px;
+    max-width: 520px;
+    font-size: 17px;
+    color: rgba(255,255,255,0.88);
+  }
+  .cta {
+    position: relative;
+    display: inline-block;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 36px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    transition: transform .15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+
+  .features {
+    max-width: 880px;
+    margin: 56px auto 0;
+    padding: 0 20px;
+  }
+  .features h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 24px;
+    color: #fff;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .feature-card {
+    background: #2a2019;
+    border: 1px solid #4a3729;
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .feature-icon {
+    color: var(--c1);
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  .feature-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #fff;
+  }
+  .feature-desc {
+    font-size: 15px;
+    color: #d9c8b8;
+    margin: 0;
+  }
+
+  .steps {
+    max-width: 880px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+  }
+  .steps h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 20px;
+    color: #fff;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-top: 1px solid #4a3729;
+  }
+  .step:first-of-type { border-top: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c1);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step p { margin: 0; font-size: 15px; color: #e2d4c6; }
+  .step strong { color: #fff; }
+
+  .note {
+    max-width: 880px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    font-size: 13px;
+    color: #b8a28e;
+  }
+
+  .footer-cta {
+    max-width: 880px;
+    margin: 56px auto 0;
+    padding: 0 20px 64px;
+    text-align: center;
+  }
+  .footer-cta .cta {
+    background: var(--c1);
+    color: #fff;
+    box-shadow: none;
+  }
+  .footer-links {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #b8a28e;
+  }
+  .footer-links a { color: #9a9a9a; }
+  .footer-links a:hover { color: #fff; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="https://apps.yuji-nakamura.com/">← アプリ一覧に戻る</a>
+  </div>
+
+  <section class="hero">
+    <span class="category-pill">学び・成長</span>
+    <div class="badge"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 50 H56"/><path d="M17 50 V38"/><path d="M17 42 C11 42 8 38 8 33 C14 33 17 37 17 42"/><path d="M44 50 V20"/><path d="M44 34 C36 34 32 29 32 23 C39 23 44 27 44 34"/><path d="M44 28 C52 28 56 23 56 17 C49 17 44 21 44 28"/><path d="M23 34 H30"/><path d="M27 31 L30 34 L27 37"/></svg></div>
+    <h1>はじまりと、いま</h1>
+    <p class="tagline">続けているのに、成長している実感がない。それは、毎日少しずつ変わっているから気づけないだけかもしれません。始めたばかりの自分を残しておき、しばらくしてから「いまの自分」と並べてくらべるアプリです。</p>
+    <a class="cta" href="https://hajimari-to-ima.vercel.app">アプリを使ってみる →</a>
+  </section>
+
+  <section class="features">
+    <h2>できること</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54 V30"/><path d="M32 38 C22 38 16 32 16 22 C26 22 32 28 32 38"/><path d="M32 32 C42 32 48 26 48 16 C38 16 32 22 32 32"/></svg></div>
+        <h3 class="feature-title">テーマごとに「はじまり」を残す</h3>
+        <p class="feature-desc">ギター・英会話・筋トレ・新しい仕事など、始めたことをテーマとして登録。始めた日を決めて、そのときの自分を記録します。少し前に始めたことでも大丈夫です。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="8" width="40" height="48" rx="4"/><path d="M20 20 H44"/><path d="M20 30 H44"/><path d="M20 40 H34"/></svg></div>
+        <h3 class="feature-title">できること・できないこと・悩み</h3>
+        <p class="feature-desc">「できること」「できないこと」「悩み・不安」を1行に1つずつ。数字（タイム・体重・弾ける曲の数など）、作品やフォームの写真、ひとことも残せます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="20" height="36" rx="3"/><rect x="36" y="14" width="20" height="36" rx="3"/><path d="M29 32 H35"/></svg></div>
+        <h3 class="feature-title">はじまりと、いまを並べてくらべる</h3>
+        <p class="feature-desc">2つの記録を左右に並べて表示。数字は「+12%」のように伸びがわかり、新しく増えたできることには NEW の印がつきます。どの時点どうしでもくらべられます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34 L26 46 L50 18"/></svg></div>
+        <h3 class="feature-title">できるようになったリスト</h3>
+        <p class="feature-desc">「できないこと」に書いたことができるようになったら「できた！」を押すだけ。日付と「始めて何日目か」が残り、できるようになったことが一覧にたまっていきます。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C10 26 20 18 32 18 C44 18 54 26 54 40"/><path d="M6 46 H58"/><path d="M32 8 V12"/><path d="M14 16 L17 19"/><path d="M50 16 L47 19"/></svg></div>
+        <h3 class="feature-title">悩みのその後</h3>
+        <p class="feature-desc">始めた頃の悩みや不安が、いまどうなったかを「まだ・解決した・気にならなくなった」で記録。気にならなくなった悩みも、立派な成長のしるしです。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="40" rx="4"/><path d="M10 26 H54"/><path d="M22 8 V18"/><path d="M42 8 V18"/><path d="M22 38 H30"/></svg></div>
+        <h3 class="feature-title">比べどきのお知らせ</h3>
+        <p class="feature-desc">始めてから1か月・3か月・半年・1年・2年の節目に「いまを記録して、くらべてみよう」と声をかけます。次の節目まであと何日かも、テーマ一覧でわかります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2>使い方</h2>
+    <div class="step">
+      <span class="step-num">1</span>
+      <p><strong>Googleでログイン</strong>：記録はあなた専用の領域に保存され、スマホとパソコンで同じデータを見られます。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <p><strong>テーマを追加して、はじまりを記録</strong>：始めたことと始めた日、くらべたい数字を決めたら、いまの自分を書き残します。うまくできないことや不安も、正直に書くのがコツです。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <p><strong>できるようになったら「できた！」</strong>：テーマの「まだできないこと」で押すと、できるようになったリストに並びます。</p>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <p><strong>節目に「いま」を記録してくらべる</strong>：1か月・3か月・半年…と続けたら、いまの自分を記録。はじまりと並べて、自分の変化を確かめましょう。</p>
+    </div>
+  </section>
+
+  <p class="note">※ 写真はスマホで撮った画像を自動で小さくして保存します。挑戦した回数を積み上げたいときは、姉妹アプリ「試行数チャレンジ」もどうぞ。</p>
+
+  <section class="footer-cta">
+    <a class="cta" href="https://hajimari-to-ima.vercel.app">今すぐ使ってみる →</a>
+    <p class="footer-links"><a href="https://apps.yuji-nakamura.com/">他のアプリも見る</a></p>
+  </section>
+</body>
+</html>
