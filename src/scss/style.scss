@@ -4,6 +4,9 @@
 @import 'memo';
 @import 'app';
 
+$cal-color: $color-primary;
+@import 'month-calendar';
+
 :root {
   --memo-accent: #{$color-primary-ink};
 }
