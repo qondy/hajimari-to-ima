@@ -13,6 +13,7 @@ import {
   metricDiffs, formatNumber, newCans, grownItems, countGrown, countSettled, linesOf,
 } from './stats';
 import { compressPhoto } from './photo';
+import { MonthCalendar, createMonthCalendar } from './monthCalendar';
 import { CannotItem, Metric, Snapshot, Theme, WorryItem, WorryStatus } from './types';
 import { initClickTracking, track } from './analytics';
 import { initTextareas, autoGrow, renderMemoView } from './memo-ui';
@@ -276,7 +277,23 @@ function renderDetail(): void {
 
   renderCompare(theme, list);
   renderCannots(theme, list);
+  renderRecordCalendar(list);
   renderRecordList(theme, list);
+}
+
+let recordCalendar: MonthCalendar | null = null;
+
+/** このテーマで「いま」を記録した日を月カレンダーに表示（記録の date = YYYY-MM-DD で数える） */
+function renderRecordCalendar(list: Snapshot[]): void {
+  const mount = document.getElementById('record-calendar');
+  if (!mount) return;
+  if (!recordCalendar) recordCalendar = createMonthCalendar(mount, { unit: '件', summaryLabel: '記録した日' });
+  const counts = new Map<string, number>();
+  list.forEach((r) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) return;
+    counts.set(r.date, (counts.get(r.date) ?? 0) + 1);
+  });
+  recordCalendar.update(counts);
 }
 
 /** 比較に使う2つの記録（古い方を左） */
